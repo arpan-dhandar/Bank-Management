@@ -17,8 +17,17 @@ class Bank:
             print("no such file exist")                  
     except Exception as err:
         print(f"an exception occured as {err}")
+
+
     def createAccount(self):
-        pass
+        data = {
+            "name": input("Enter your name :- "),
+            "age": int(input("Enter your age :- ")),
+            "email": input("Enter you email :- "),
+            "pin": int(input("Enter your pin :- ")),
+            "accountNo": 1234,
+            "balance": 0
+        }
 
 
 
