@@ -74,6 +74,24 @@ class Bank:
                 print("Amount deposited successfully!")
 
 
+    def withdrawmoney(self):
+            accnumber = input("Enter your account number :- ")
+            pin = input("Enter your pin :- ")
+    
+            userdata = [i for i in Bank.data if i['accountNo'] == accnumber and i['pin'] == pin]
+    
+            if not userdata:
+                print("Sorry no account found!")
+            else:
+                amount = int(input("how much you want to withdraw :- "))
+                if amount > 100000 or amount < 0:
+                    print("Amount should be less than 100000")
+                else:
+                    userdata[0]['balance'] += amount
+                    Bank.__update()
+                    print("Amount deposited successfully!")
+
+
 
 user = Bank()
 
@@ -91,3 +109,6 @@ if check == 1:
 
 elif check == 2:
     user.depositmoney()
+
+elif check == 3:
+    user.withdrawmoney()
