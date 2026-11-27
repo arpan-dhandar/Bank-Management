@@ -20,17 +20,29 @@ class Bank:
         print(f"an exception occured as {err}")
 
     @staticmethod
-    def update():
+    def __update():
         with open(Bank.database,'w') as fs:
             fs.write(json.dumps(Bank.data))
-    
+
+
+    @classmethod
+    def __accountgenrate(cls):
+        alpha = random.choices(string.ascii_letters, k=3)
+        num = random.choices(string.digits, k=3)
+        spchar = random.choices("!@#$%&*~?", k=1)
+        id = alpha + num + spchar
+        random.shuffle(id)
+        return "".join(id)
+
+
+
     def createAccount(self):
         info = {
             "name": input("Enter your name :- "),
             "age": int(input("Enter your age :- ")),
             "email": input("Enter you email :- "),
             "pin": input("Enter your 4 digit pin :- "),
-            "accountNo": 1234,
+            "accountNo": Bank.__accountgenrate(),
             "balance": 0
         }
 
@@ -42,7 +54,7 @@ class Bank:
                 print(f"{i} : {info[i]}")
             print("please note down your account number")
             Bank.data.append(info)
-            Bank.update()
+            Bank.__update()
 
 
 
