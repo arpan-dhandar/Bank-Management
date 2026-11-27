@@ -29,7 +29,7 @@ class Bank:
             "name": input("Enter your name :- "),
             "age": int(input("Enter your age :- ")),
             "email": input("Enter you email :- "),
-            "pin": int(input("Enter your 4 digit pin :- ")),
+            "pin": input("Enter your 4 digit pin :- "),
             "accountNo": 1234,
             "balance": 0
         }
