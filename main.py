@@ -18,17 +18,32 @@ class Bank:
     except Exception as err:
         print(f"an exception occured as {err}")
 
+@staticmethod
+def update():
+    with open(Bank.database,'w') as fs:
+        fs.write(json.dumps(Bank.data))
+
+
 
     def createAccount(self):
-        data = {
+        info = {
             "name": input("Enter your name :- "),
             "age": int(input("Enter your age :- ")),
             "email": input("Enter you email :- "),
-            "pin": int(input("Enter your pin :- ")),
+            "pin": int(input("Enter your 4 digit pin :- ")),
             "accountNo": 1234,
             "balance": 0
         }
 
+        if info['age'] < 18 or len(str(info['pin'])) != 4:
+            print("sorry you cannot create your account")
+        else:
+            print("Account has been created successfully")
+            for i in info:
+                print(f"{i} : {info[i]}")
+            print("please note down your account number")
+            Bank.data.append(info)
+            Bank.update()
 
 
 
