@@ -101,7 +101,62 @@ class Bank:
         for i in userdata[0]:
             print(f"{i} : {userdata[0][i]}")
 
-    
+    def updatedetails(self):
+        accnumber = input("Enter your account number :- ")
+        pin = input("Enter your pin :- ")
+        
+        userdata = [i for i in Bank.data if i['accountNo'] == accnumber and i['pin'] == pin]
+
+        if userdata == False:
+            print("no such user found")
+
+        else:
+            print("You cannot change the age, account number, balance")
+            print("Fill the details for change or leave it empty if no change")
+
+            newdata = {
+                "name": input("Enter new name :- "),
+                "email": input("Enter new email :- "),
+                "pin": input("Enter new pin :- ")
+            }
+
+            if newdata["name"] == "":
+                newdata["name"] = userdata[0]['name']
+            elif newdata["email"] == "":
+                newdata["email"] = userdata[0]['email']
+            elif newdata["pin"] == "":
+                newdata["pin"] = userdata[0]['pin']
+            newdata['age'] = userdata[0]['age']
+            newdata['accountNo'] = userdata[0]['accountNo']
+            newdata['balance'] = userdata[0]['balance']
+
+            for i in newdata:
+                if newdata[i] == userdata[0][i]:
+                    continue
+                else:
+                    userdata[0][i] = newdata[i]
+            Bank.__update()
+            print("details updated successfully")
+
+    def delete(self):
+        accnumber = input("Enter your account number :- ")
+        pin = input("Enter your pin :- ")
+                
+        userdata = [i for i in Bank.data if i['accountNo'] == accnumber and i['pin'] == pin]
+
+        if userdata == False:
+            print("sorry no such data exist ")
+        else:
+            check = input("press y if you actually want to delete the account or press n")
+            if check == 'n' or check == "N":
+                print("bypassed")
+            else:
+                index = Bank.data.index(userdata[0])
+                Bank.data.pop(index)
+                print("account deleted successfully ")
+                Bank.__update()
+
+
 
 user = Bank()
 
