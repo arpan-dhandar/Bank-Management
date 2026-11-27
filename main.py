@@ -56,6 +56,23 @@ class Bank:
             Bank.data.append(info)
             Bank.__update()
 
+    def depositmoney(self):
+        accnumber = input("Enter your account number :- ")
+        pin = input("Enter your pin :- ")
+
+        userdata = [i for i in Bank.data if i['accountNo'] == accnumber and i['pin'] == pin]
+
+        if not userdata:
+            print("Sorry no account found!")
+        else:
+            amount = int(input("how much you want to deposit :- "))
+            if amount > 100000 or amount < 0:
+                print("Amount should be less than 100000")
+            else:
+                userdata[0]['balance'] += amount
+                Bank.__update()
+                print("Amount deposited successfully!")
+
 
 
 user = Bank()
@@ -71,3 +88,6 @@ check = int(input("tell your response :- "))
 
 if check == 1:
     user.createAccount()
+
+elif check == 2:
+    user.depositmoney()
