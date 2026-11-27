@@ -91,7 +91,17 @@ class Bank:
                     Bank.__update()
                     print("Amount withdrawn successfully!")
 
+    def showdetails(self):
+        accnumber = input("Enter your account number :- ")
+        pin = input("Enter your pin :- ")
 
+        userdata = [i for i in Bank.data if i['accountNo'] == accnumber and i['pin'] == pin]
+
+        print("your information are \n\n\n")
+        for i in userdata[0]:
+            print(f"{i} : {userdata[0][i]}")
+
+    
 
 user = Bank()
 
@@ -112,3 +122,9 @@ elif check == 2:
 
 elif check == 3:
     user.withdrawmoney()
+
+elif check == 4:
+    user.showdetails()
+
+elif check == 5:
+    user.updatedetails()
