@@ -1,1 +1,26 @@
-[{"name": "parth", "age": 21, "email": "parth@gmail.com", "pin": "1258", "accountNo": "s59SZ0~", "balance": 5000}, {"name": "Saksham Jaiswal", "age": 21, "email": "saksgssnncv", "pin": "1234", "accountNo": "95i0P$u", "balance": 15000}]
+[
+  {
+    "name": "parth",
+    "age": 21,
+    "email": "parth@gmail.com",
+    "accountNo": "s59SZ0~",
+    "balance": 5000,
+    "pin_salt": "4ecff5577d4431e860cac40bc8edcde0",
+    "pin_hash": "6b64f682809a0e56ac189cdecddacf8bc9df29dfd95f3fc9575409796e7bd7bc",
+    "transactions": [],
+    "failed_attempts": 0,
+    "locked_until": null
+  },
+  {
+    "name": "Saksham Jaiswal",
+    "age": 21,
+    "email": "saksgssnncv",
+    "accountNo": "95i0P$u",
+    "balance": 15000,
+    "pin_salt": "4886ead8468a5ec5ad629e75fcec7c2b",
+    "pin_hash": "8760a7f7e7dc3f8be82003e55c3a02c1f800a59bec71d3be7e4291927cd29e95",
+    "transactions": [],
+    "failed_attempts": 0,
+    "locked_until": null
+  }
+]
