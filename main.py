@@ -84,12 +84,12 @@ class Bank:
                 print("Sorry no account found!")
             else:
                 amount = int(input("how much you want to withdraw :- "))
-                if amount > 100000 or amount < 0:
-                    print("Amount should be less than 100000")
+                if userdata[0]['balance'] < amount :
+                    print("Insufficient balance!")
                 else:
-                    userdata[0]['balance'] += amount
+                    userdata[0]['balance'] -= amount
                     Bank.__update()
-                    print("Amount deposited successfully!")
+                    print("Amount withdrawn successfully!")
 
 
 
